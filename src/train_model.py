@@ -7,6 +7,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error
 
+# device
+device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+print(f"device: {device}")
+
 # hiperparametros
 ARQUIVO        = "data/processed/dataset_processado.csv"
 EPOCHS         = 15
@@ -145,5 +149,5 @@ print(f"  MAE Nusselt_left:  {mae_left:.4f}")
 print(f"  MAE Nusselt_right: {mae_right:.4f}")
 
 # Avaliação no conjunto de teste (20% nunca visto)
-#  MAE Nusselt_left:  0.0638
-#  MAE Nusselt_right: 0.0653
+# MAE Nusselt_left:  0.0316
+# MAE Nusselt_right: 0.0403
